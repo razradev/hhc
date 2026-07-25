@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Rethink Sans", sans-serif;
+  --font-display: "Rethink Sans", sans-serif;
+
+  --color-primary: oklch(0.6 0.2 27);
+
+  --color-background: oklch(0 0 0);
+  --color-container: oklch(0.2 0 0);
+  --color-midground: oklch(0.75 0.02 18);
+  --color-on-container: oklch(0.9 0.02 22.5);
+  --color-foreground: oklch(1 0 0);
+
+  --radius-default: 0.75rem;
+}
+
+body {
+  @apply bg-background text-midground overflow-x-hidden font-sans;
+}
+
+@layer base {
+  h1 {
+    @apply text-foreground text-center text-6xl font-semibold tracking-tight;
+  }
+
+  button {
+    --foreground: black;
+    --background: white;
+    @apply rounded-default flex cursor-pointer items-center gap-x-1 bg-(--background) px-4 py-1 text-(--foreground);
+  }
+
+  svg {
+    @apply size-4;
+  }
+}
+
+@utility b-primary {
+  --foreground: var(--color-foreground);
+  --background: var(--color-primary);
+}
+
+@utility b-invert {
+  --foreground: var(--color-container);
+  --background: var(--color-on-container);
+}
+
+@utility b-container {
+  --foreground: var(--color-on-container);
+  --background: var(--color-container);
+}
+
+@utility b-text {
+  --foreground: var(--color-on-container);
+  --background: none;
+}
+@utility center {
+  @apply absolute top-1/2 left-1/2 -z-1 -translate-1/2;
+}
